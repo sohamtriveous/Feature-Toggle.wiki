@@ -1,23 +1,29 @@
 ## Elements in a typical configuration
 
-- a **"name"** that denotes the name of this configuration file (MANDATORY)
-- a features section which in turn contains:
-   - different **"features"**, each with
-        - **"name"**: denotes the name of this feature (MANDATORY)
-        - **"default"**: a default state that will be set in case no rules are matched or there is no "state" in the feature (OPTIONAL)
-        - **"state"**: an override state that will be set as an override without matching any rules (OPTIONAL)
-        - **"feature_metadata"**: used to communicate any feature details (OPTIONAL) 
-        - **"rules"**: an optional section with multiple rules, they will be processed linearly and once a match happens in any rule, the state in that particular rule will be applied, so basically each rule has the following sections:
-            - **"state"**: determines the state in case the rule is matched (MANDATORY)
-            - **"ruleMetadata"**: metadata for the given rule (MANDATORY)
-            - **"apilevel_min"**: the minimum api level that will match this rule (OPTIONAL)
-            - **"apilevel_max"**: the maxiumum api level that will match this rule (OPTIONAL)
-            - **"appversion_min"**: the minimum app version that will match this rule (OPTIONAL)
-            - **"appversion_max"**: the maximum api level that will match this rule (OPTIONAL)
-            - **"date_min"**: the minimum date (in epoch time) that will match this rule (OPTIONAL)
-            - **"date_max"**: the maximum date (in epoch time) that will match this rule (OPTIONAL)
-            - **"buildtype"**: the build tupe that will match this rule (OPTIONAL)
-            - **"device"**: contains a list of devices, each containing a "manufacturer" and/or "model", matching any device will again (OPTIONAL)
+These are the elements in a normal configuration
+
+Each configuration contains:
+- **"name"**:  the name of this configuration file (MANDATORY)
+- **"features"**: one or more features
+  
+Each feature contains
+- **"name"**: denotes the name of this feature (MANDATORY)
+- **"default"**: a default state that will be set in case no rules are matched or there is no "state" in the feature (OPTIONAL)
+- **"state"**: an override state that will be set as an override without matching any rules (OPTIONAL)
+- **"feature_metadata"**: used to communicate any feature details (OPTIONAL) 
+- **"rules"**: an optional section with multiple rules, they will be processed linearly and once a match happens in any rule, the state in that particular rule will be applied
+
+Each rule contains
+- **"state"**: determines the state in case the rule is matched (MANDATORY)
+- **"ruleMetadata"**: metadata for the given rule (MANDATORY)
+- **"apilevel_min"**: the minimum api level that will match this rule (OPTIONAL)
+- **"apilevel_max"**: the maxiumum api level that will match this rule (OPTIONAL)
+- **"appversion_min"**: the minimum app version that will match this rule (OPTIONAL)
+- **"appversion_max"**: the maximum api level that will match this rule (OPTIONAL)
+- **"date_min"**: the minimum date (in epoch time) that will match this rule (OPTIONAL)
+- **"date_max"**: the maximum date (in epoch time) that will match this rule (OPTIONAL)
+- **"buildtype"**: the build tupe that will match this rule (OPTIONAL)
+- **"device"**: contains a list of devices, each containing a "manufacturer" and/or "model", matching any device will basically be considered an overall match on the device level (OPTIONAL)
 
 ### Some notes
 - a rule will need to contain a state (that will be applied in case the rule is matched) and at least one of the other parameter
