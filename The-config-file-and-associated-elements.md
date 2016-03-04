@@ -22,7 +22,7 @@
         - in case there are multiple rules in a feature and no rules are matched, the default state in the rule (explicitly mentioned) or the "default" state in case no default state was passed in the request 
 
 ## A sample configuration
-
+```javascript
 {"name": "myapp", "features":
     [
         {"name":"video", "default": "enabled", "rules":[
@@ -33,6 +33,9 @@
         ]}
     ]
 }
+```
 
 Here the configuration has
-- one feature called video, which is enabled by default
+- one feature called video, which is enabled by default, this feature has two rules
+   - the first rule check for a combination (and) of min and max api level, app versions, dates and devices
+   - the second rule checks for a max api version and then disables the state
