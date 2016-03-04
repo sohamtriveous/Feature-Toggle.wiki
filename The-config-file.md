@@ -25,8 +25,8 @@ Each rule contains
 - **"buildtype"**: the build tupe that will match this rule (OPTIONAL)
 - **"device"**: contains a list of devices, each containing a "manufacturer" and/or "model", matching any device will basically be considered an overall match on the device level (OPTIONAL)
 
-### Some notes
-- a rule will need to contain a state (that will be applied in case the rule is matched) and at least one of the other parameter
+### Notes
+- a rule needs to contain a state (that will be applied in case the rule is matched) and at least one of the other parameter
 - in case there are multiple devices in a rule, any one device needs to be matched for the device parameter to be matched (OR)
 - in case there are multiple parameters in a rule, they all need to be matched for the rule to be matched (AND)
 - in case there are multiple rules in a feature and the first rule matched (traversed in a linear manner) will be applied to the state, in that case no further rules will be processed
