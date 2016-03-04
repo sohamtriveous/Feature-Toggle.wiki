@@ -1,11 +1,12 @@
 ## Elements in a typical configuration
 
-- a name (MANDATORY)
+- a **"name"** that denotes the name of this configuration file (MANDATORY)
 - a features section which in turn contains:
    - different features, each with
-        - an optional default state: "default" that will be set in case no rules are matched or there is no "state" in the feature (OPTIONAL)
-        - override state: "state" that will be set as an override without matching any rules (OPTIONAL)
-        - feature metadata: "feature_metadata" that can be used to communicate any feature details (OPTIONAL) 
+        - a **"name"** field that denotes the name of this feature (MANDATORY)
+        - an optional default state: **"default"** that will be set in case no rules are matched or there is no "state" in the feature (OPTIONAL)
+        - override state: **"state"** that will be set as an override without matching any rules (OPTIONAL)
+        - feature metadata: **"feature_metadata"** that can be used to communicate any feature details (OPTIONAL) 
         - an optional rules section with multiple rules, they will be processed linearly and once a match happens in any rule, the state in that particular rule will be applied, so basically each rule has the following sections:
             - **"state"**: determines the state in case the rule is matched (MANDATORY)
             - **"ruleMetadata"**: metadata for the given rule (MANDATORY)
@@ -17,11 +18,13 @@
             - **"date_max"**: the maximum date (in epoch time) that will match this rule (OPTIONAL)
             - **"buildtype"**: the build tupe that will match this rule (OPTIONAL)
             - **"device"**: contains a list of devices, each containing a "manufacturer" and/or "model", matching any device will again (OPTIONAL)
-        - a rule will need to contain a state (that will be applied in case the rule is matched) and at least one of the other parameter
-        - in case there are multiple devices in a rule, any one device needs to be matched for the device parameter to be matched (OR)
-        - in case there are multiple parameters in a rule, they all need to be matched for the rule to be matched (AND)
-        - in case there are multiple rules in a feature and the first rule matched (traversed in a linear manner) will be applied to the state, in that case no further rules will be processed
-        - in case there are multiple rules in a feature and no rules are matched, the default state in the rule (explicitly mentioned) or the "default" state in case no default state was passed in the request 
+
+### Some notes
+- a rule will need to contain a state (that will be applied in case the rule is matched) and at least one of the other parameter
+- in case there are multiple devices in a rule, any one device needs to be matched for the device parameter to be matched (OR)
+- in case there are multiple parameters in a rule, they all need to be matched for the rule to be matched (AND)
+- in case there are multiple rules in a feature and the first rule matched (traversed in a linear manner) will be applied to the state, in that case no further rules will be processed
+- in case there are multiple rules in a feature and no rules are matched, the default state in the rule (explicitly mentioned) or the "default" state in case no default state was passed in the request 
 
 ## A sample configuration
 ```javascript
