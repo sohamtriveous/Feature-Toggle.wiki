@@ -36,7 +36,7 @@ In case a default state was not mentioned in the request and a configuration was
 
 The response to a request to check a feature is a CheckResponse object, which contains the following fields:
 - **"featureName"**: the name of the feature that is being checked
-- **"state"**: the state of the feature post check, apart from being Toggle.ENABLED, Toggle.DISABLED, Toggle.DEFAULT_STATE, this can be any string. You can have 10, 20 or a 1000 states, it is completely up to you, the state that you include in your config will be reflected here.
+- **"state"**: the state of the feature post check, apart from Toggle.ENABLED, Toggle.DISABLED, Toggle.DEFAULT_STATE, this can be any string. You can have 10, 20 or a 1000 states, it is completely up to you, the state that you include in your config will be reflected here.
 - **"featureMetadata"**: the optional feature metadata that was included in the config
 - **"ruleMetadata"**: the optional rule metadata that was included in the config, this will be taken from the exact rule that was matched to arrive at the current state of the feature. If no rule was matched to arrive at the resultant state (or the metadata in that rule is absent), this field will be null.
 - **"cached"**: a boolean that represents whether the resultant state is a result of a cache lookup (or a live config lookup)
