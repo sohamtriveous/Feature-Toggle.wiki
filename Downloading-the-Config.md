@@ -1,4 +1,4 @@
-## Downloading a config file
+### Downloading a config file
 
 Before you can use Toggle, you would need to download or set the configuration file first, you can do that in the following ways
 
@@ -19,11 +19,11 @@ Config config = ... // my custom call (say Retrofit for example) for retrieving 
 Toggle.with(context).setConfig(config);
 ```
 
-## Caching the config
+### Caching the config
 
 Once setConfig is called (in any form) the config is then cached locally, so you can always check for a feature later, even if you are offline.
 
-## Advantage of using setConfig on a URL
+### Advantage of using setConfig on a URL
 
 There is an advantage to using setConfig on a URL: at a later point, if you'd like to check for the latest state of a feature, you can use getLatest() to do just that:
 
