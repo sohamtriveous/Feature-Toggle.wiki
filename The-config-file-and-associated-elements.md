@@ -2,12 +2,12 @@
 
 - a **"name"** that denotes the name of this configuration file (MANDATORY)
 - a features section which in turn contains:
-   - different features, each with
-        - a **"name"** field that denotes the name of this feature (MANDATORY)
-        - an optional default state: **"default"** that will be set in case no rules are matched or there is no "state" in the feature (OPTIONAL)
-        - override state: **"state"** that will be set as an override without matching any rules (OPTIONAL)
-        - feature metadata: **"feature_metadata"** that can be used to communicate any feature details (OPTIONAL) 
-        - an optional rules section with multiple rules, they will be processed linearly and once a match happens in any rule, the state in that particular rule will be applied, so basically each rule has the following sections:
+   - different **"features"**, each with
+        - **"name"**: denotes the name of this feature (MANDATORY)
+        - **"default"**: a default state that will be set in case no rules are matched or there is no "state" in the feature (OPTIONAL)
+        - **"state"**: an override state that will be set as an override without matching any rules (OPTIONAL)
+        - **"feature_metadata"**: used to communicate any feature details (OPTIONAL) 
+        - **"rules"**: an optional section with multiple rules, they will be processed linearly and once a match happens in any rule, the state in that particular rule will be applied, so basically each rule has the following sections:
             - **"state"**: determines the state in case the rule is matched (MANDATORY)
             - **"ruleMetadata"**: metadata for the given rule (MANDATORY)
             - **"apilevel_min"**: the minimum api level that will match this rule (OPTIONAL)
