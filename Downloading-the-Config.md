@@ -19,7 +19,7 @@ Config config = ... // my custom call (say Retrofit for example) for retrieving 
 Toggle.with(context).setConfig(config);
 ```
 
-### Caching the config
+### Caching
 
 Once setConfig is called (in any form) the config is then cached locally, so you can always check for a feature later, even if you are offline.
 
