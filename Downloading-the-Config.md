@@ -2,18 +2,18 @@
 
 Before you can use Toggle, you would need to download or set the configuration file first, you can do that in the following ways
 
-##### Let Toggle download the configuration file from a url
+###### Let Toggle download the configuration file from a url
 
 ```java
 Toggle.with(context).setConfig(myUrl);
 ```
 
-##### You can manually download the config yourself (as a String) and then pass the same to Toggle as a String (in the Config JSON format)
+###### You can manually download the config yourself (as a String) and then pass the same to Toggle as a String (in the Config JSON format)
 ```java
 String configInJson = ... // my custom code for downloading the config from my server and retrieving it as a json string
 Toggle.with(context).setConfig(configInJson);
 ```
-##### You can manually download the config yourself (as a Config object) and then pass the same to Toggle as a Config object
+###### You can manually download the config yourself (as a Config object) and then pass the same to Toggle as a Config object
 ```java
 Config config = ... // my custom call (say Retrofit for example) for retrieving the Config object from my server
 Toggle.with(context).setConfig(config);
