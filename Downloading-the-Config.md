@@ -8,6 +8,8 @@ Before you can use Toggle, you would need to download or set the configuration f
 Toggle.with(context).setConfig(myUrl);
 ```
 
+Note: We also optionally use OkHttp (when available in the project dependency) to power setConfig(URL).
+
 ###### You can manually download the config yourself (as a String) and then pass the same to Toggle as a String (in the Config JSON format)
 ```java
 String configInJson = ... // my custom code for downloading the config from my server and retrieving it as a json string
