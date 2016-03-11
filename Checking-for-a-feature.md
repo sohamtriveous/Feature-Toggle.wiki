@@ -32,6 +32,14 @@ Toggle.with(context).check("custom_network_component").getLatest().defaultState(
 
 In case a default state was not mentioned in the request and a configuration was not downloaded, the default state of the feature would be Toggle.DEFAULT_STATE.
 
+###Optional params when using check
+
+- onError(ErrorCallback errorCallback): provide an optional callback in case any error is encountered in checking the state of the feature
+- getLatest(): checks for the latest Config before returning the state (only valid for URL powered configs)
+- defaultState(String defaultState): sets the default state of this request
+
+For more information do check the [implementation of CheckRequest.Builder](https://github.com/triveous/Feature-Toggle/blob/master/toggle/src/main/java/cc/soham/toggle/CheckRequest.java)
+
 ####How to interpret a response to a check?
 
 The response to a request to check a feature is a CheckResponse object, which contains the following fields:
